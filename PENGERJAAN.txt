@@ -1,0 +1,45 @@
+DESKRIPSI PENGERJAAN: INVENTARIS RT
+====================================
+
+1. Alat AI yang dipakai
+   - Claude (Anthropic) lewat chat claude.ai: analisis kasus, perencanaan fitur, perancangan skema database,
+     dan penulisan seluruh kode Laravel, tampilan Blade, JavaScript, seeder, dan dokumentasi.
+   - Kerangka awal proyek: skeleton resmi Laravel 12 (github.com/laravel/laravel), lalu ditambah kode aplikasi.
+   - Kode PHP diperiksa sintaksnya dengan PHP 8.3 (php -l). Aplikasi belum dijalankan penuh di lingkungan
+     pembuat kode (tanpa MySQL/Composer), sehingga uji jalan dilakukan oleh pengguna dengan langkah di README.md.
+
+2. Cara kerja (urutan)
+   a. Menganalisis masalah: foto dan pencatatan terpisah (kamera > Drive > spreadsheet) dikerjakan dua kali.
+      Solusi: satu layar, satu alur, langsung dari HP.
+   b. Menetapkan MVP: login 2 peran, tambah barang dengan foto, daftar + cari + filter, ubah/hapus,
+      barang masuk/keluar dengan riwayat, dashboard, ekspor CSV, pengaturan kategori/lokasi/pengguna.
+   c. Meminta AI membuat migrasi, model, controller, view, dan seeder per fitur, lalu memeriksa hasilnya.
+   d. Menambah animasi (anime.js) secukupnya: angka dashboard berhitung naik, batang kategori tumbuh,
+      kartu muncul berurutan sekali saat halaman dibuka, notifikasi masuk halus, efek garis pindai saat foto dibaca AI.
+      Semua animasi dimatikan otomatis bila perangkat memilih "kurangi gerakan".
+
+3. Keputusan desain dan alasannya
+   - Blade + Alpine.js, bukan SPA: lebih sederhana, cepat, dan tidak perlu build Node untuk demo.
+   - Tailwind, Alpine, dan anime.js dimuat dari CDN agar zip bisa langsung jalan. Untuk produksi disarankan
+     membangun CSS dengan Vite supaya tidak bergantung CDN.
+   - Foto di Cloudinary (signed upload dari server); database hanya menyimpan URL dan public_id.
+   - Stok hanya berubah lewat "barang masuk/keluar" agar setiap perubahan punya riwayat.
+   - Form tambah barang dibuat sesingkat mungkin; detail lain disembunyikan di balik satu tombol.
+   - Isi nama/kategori otomatis dari foto memakai Azure OpenAI (model bervisi, mis. gpt-4o-mini, detail=low
+     untuk hemat kredit). Penyedia bisa diganti lewat AI_PROVIDER. Bersifat opsional dan aman gagal: bila kunci
+     kosong atau API error, pengguna tetap mengisi manual.
+   - Keamanan: bcrypt, enkripsi kolom catatan dan sesi, CSRF, pembatasan login, kontrol peran, header keamanan; akun login diatur di .env dan disimpan ter-hash di database.
+
+4. Cara menjalankan dan akun demo
+   Lihat README.md (composer install, php artisan app:setup, php artisan serve).
+   Perintah app:setup membuat database, semua tabel, data awal, dan akun login.
+   Login memakai username/password dari .env (ADMIN_USERNAME/ADMIN_PASSWORD, STAF_USERNAME/STAF_PASSWORD).
+
+5. Belum dibuat (rencana pengembangan)
+   - Kode QR per barang dan pemindaian lewat kamera.
+   - Impor data dari spreadsheet lama.
+   - Pengujian otomatis menyeluruh untuk alur inventaris dan Content-Security-Policy yang ketat.
+   - Pembangunan aset dengan Vite untuk produksi.
+
+6. Bagian yang saya review/ubah sendiri
+   (Isi dengan catatan Anda sendiri sebelum dikirim: apa yang Anda periksa, ubah, atau putuskan.)
