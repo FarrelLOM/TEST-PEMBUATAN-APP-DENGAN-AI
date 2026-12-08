@@ -5,6 +5,7 @@ Aplikasi pencatatan barang untuk tim Rumah Tangga (RT). Foto barang, isi nama, s
 https://testapppembuatandenganai.vercel.app/
 
 **username: admin**
+
 **password: merdeka1945**
 
 **Stack:** Laravel 12 · PHP 8.3 · MySQL · Blade + Alpine.js + Tailwind (CDN) · anime.js · Cloudinary (foto) · Azure OpenAI (opsional, isi otomatis dari foto)
