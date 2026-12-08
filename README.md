@@ -1,6 +1,7 @@
 # Inventaris RT
 
 Aplikasi pencatatan barang untuk tim Rumah Tangga (RT). Foto barang, isi nama, simpan. Tidak perlu spreadsheet atau Google Drive lagi.
+https://testapppembuatandenganai.vercel.app  
 
 **Stack:** Laravel 12 · PHP 8.3 · MySQL · Blade + Alpine.js + Tailwind (CDN) · anime.js · Cloudinary (foto) · Azure OpenAI (opsional, isi otomatis dari foto)
 
@@ -68,3 +69,7 @@ Saat fitur ini aktif, foto yang dipilih untuk analisis dikirim ke penyedia AI ya
 ## Untuk produksi
 
 Atur `APP_ENV=production`, `APP_DEBUG=false`, `SESSION_SECURE_COOKIE=true`, jalankan lewat HTTPS, lalu `php artisan config:cache route:cache view:cache`. Ganti `ADMIN_PASSWORD` dan `STAF_PASSWORD` (di produksi, `app:setup` menolak sandi bawaan).
+
+## Deployment Sementara
+
+https://testapppembuatandenganai.vercel.app 
